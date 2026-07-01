@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Persa Finanz AI</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+    .chat{
+      max-width:500px;
+      margin:auto;
+      background:#1c1c1c;
+      padding:20px;
+      border-radius:12px;
+    }
+    .messages{
+      height:300px;
+      overflow-y:auto;
+      background:#000;
+      padding:10px;
+      border-radius:10px;
+      text-align:left;
+    }
+    input{
+      width:80%;
+      padding:10px;
+      margin-top:10px;
+    }
+    button{
+      padding:10px;
+      background:gold;
+      border:none;
+      cursor:pointer;
+    }
+    .msg-user{color:#4fc3f7;}
+    .msg-bot{color:#90ee90;}
+  </style>
+</head>
+<body>
+
+<div class="chat">
+  <h2>💰 Persa Finanz AI</h2>
+
+  <div class="messages" id="chat"></div>
+
+  <input id="input" placeholder="Escribe tu consulta..." />
+  <button onclick="send()">Enviar</button>
+</div>
+
+<script>
+function addMsg(text, type){
+  const div = document.createElement("div");
+  div.className = type;
+  div.innerText = text;
+  document.getElementById("chat").appendChild(div);
+}
+
+function botResponse(msg){
+  msg = msg.toLowerCase();
+
+  if(msg.includes("prestamo")){
+    return "📊 Te podemos evaluar para un préstamo. Necesito tus ingresos.";
+  }
+  if(msg.includes("cuota")){
+    return "💳 Las cuotas dependen del monto y plazo.";
+  }
+  if(msg.includes("hola")){
+    return "👋 Hola, soy el asistente de Persa Finanz. ¿Qué necesitas?";
+  }
+
+  return "🤖 Estoy aprendiendo... puedes preguntar por préstamos o cuotas.";
+}
+
+function send(){
+  let input = document.getElementById("input");
+  let text = input.value;
+
+  if(!text) return;
+
+  addMsg("Tú: " + text, "msg-user");
+  addMsg("Bot: " + botResponse(text), "msg-bot");
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
